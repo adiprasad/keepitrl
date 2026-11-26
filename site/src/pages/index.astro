@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const charter = [
+  "Core RL code — algorithms, environments, experiments — is mine, written from scratch. AI only reviews it: pointing out bugs, edge cases, and clarity issues, never writing or rewriting the logic itself.",
+  "Exercises are solved by me first, alone. AI gives hints only if I ask, and checks my finished answers — it doesn't hand me solutions.",
+  "Articles' first drafts are mine — AI reviews the code in them and fills in missing pieces to make the writing more cohesive and readable.",
+  "Visualizations, animations, and the site infrastructure are built by AI. Any core RL logic they lean on still follows the first rule: I solve it myself first, AI only reviews.",
+  "The website has been thoroughly designed and deployed using AI"
+];
+---
+
+<BaseLayout title="About">
+  <section class="bio">
+    <div class="portrait" aria-hidden="true">
+      <span>your photo</span>
+    </div>
+    <div class="bio-text">
+      <h1>Hi, I'm&nbsp;— <span class="placeholder">(name)</span></h1>
+      <p class="placeholder">
+        A few lines about you go here: who you are, what drew you to reinforcement
+        learning, and what readers can expect to find on this site. Replace this
+        paragraph whenever you're ready.
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Why this project</h2>
+    <p class="placeholder">
+      KeepItRL works through Sutton &amp; Barto's <em>Reinforcement Learning: An
+      Introduction</em> chapter by chapter — plain-language explanations, worked
+      exercise solutions, and interactive visualizations driven by from-scratch
+      code. The book is the starting point, not the destination: once the
+      foundations are solid, the project will move to current research — deep RL,
+      RLHF, robotics — and the open problems beyond the textbook.
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>Project charter</h2>
+    <p>The rules this project holds itself to, for how content and code get made:</p>
+    <ul class="charter">
+      {charter.map((rule) => (
+        <li>{rule}</li>
+      ))}
+    </ul>
+  </section>
+
+  <style>
+    .bio {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .portrait {
+      flex: 0 0 auto;
+      width: 9rem;
+      height: 9rem;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px dashed var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .portrait span {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .bio-text h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.9rem;
+    }
+
+    .placeholder {
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    .block {
+      margin-bottom: 3rem;
+      max-width: var(--measure);
+    }
+
+    .block h2 {
+      font-size: 1.4rem;
+      margin: 0 0 0.75rem;
+    }
+
+    .charter {
+      padding-left: 1.4rem;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .charter li {
+      margin-bottom: 0.6rem;
+    }
+
+    @media (max-width: 36rem) {
+      .bio {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</BaseLayout>

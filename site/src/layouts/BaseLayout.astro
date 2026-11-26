@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Working through reinforcement learning, chapter by chapter, from scratch.' } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} · KeepItRL</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="logo" href="/">KeepItRL</a>
+        <nav>
+          <a href="/">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; {new Date().getFullYear()} KeepItRL · built in public · <a href="https://github.com/adiprasad/keepitrl">source on GitHub</a></p>
+      </div>
+    </footer>
+
+    <style>
+      .site-header {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+      }
+
+      .logo {
+        font-family: var(--font-head);
+        font-weight: 600;
+        font-size: 1.25rem;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      nav a {
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--ink-soft);
+        text-decoration: none;
+      }
+
+      nav a:hover {
+        color: var(--accent);
+      }
+
+      main {
+        padding-top: 3rem;
+        padding-bottom: 5rem;
+        min-height: 60vh;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--border);
+      }
+
+      .site-footer .wrap {
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+      }
+
+      .site-footer p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+      }
+    </style>
+  </body>
+</html>
